@@ -25,7 +25,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y dpkg-dev
-                    mkdir -p public/debs
+          mkdir -p public/debs
           if [ -f CydiaIcon.png ]; then cp CydiaIcon.png public/; fi
           find . -type f -name '*.deb' -not -path './public/*' -not -path './.git/*' -exec cp -t public/debs -- {} +
           cd public
@@ -41,9 +41,152 @@ jobs:
             done
           done
           touch .nojekyll
-          printf '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Repo</title><h1>My Jailbreak Repo</h1><p>Copy this page URL into your package manager.</p>' > index.html
+          cat > index.html <<'IU_WEBSITE_EOF'
+          <!doctype html>
+          <html lang="zh-CN">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+          <meta name="theme-color" content="#10131b">
+          <meta name="description" content="iu · 个人 iOS 越狱软件源">
+          <title>iu · iOS Repository</title>
+          <style>
+          :root{color-scheme:dark;--bg:#10131b;--card:#1b202c;--line:#303848;--ink:#f4f6fc;--muted:#a6afc1;--mint:#a7f3d0;--blue:#b8c9ff}
+          *{box-sizing:border-box}
+          body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;background:radial-gradient(ellipse at 90% 0%,#26334b 0,transparent 46%),radial-gradient(ellipse at 0% 30%,#163b38 0,transparent 40%),var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+          main{max-width:680px;margin:auto;padding:28px 20px 30px}
+          a{color:inherit;text-decoration:none}
+          .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 0 23px;border-bottom:1px solid var(--line)}
+          .wordmark{font-weight:800;letter-spacing:-.05em;font-size:25px}
+          .wordmark span{color:var(--mint)}
+          .kicker{font-size:10px;letter-spacing:.19em;color:var(--muted);font-weight:700}
+          .hero{padding:38px 0 24px}
+          .logo{width:82px;height:82px;border-radius:24px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(145deg,#a7f3d0,#80a5ff);color:#102520;font-size:40px;font-weight:800;box-shadow:0 14px 40px #0003}
+          .logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+          h1{font-size:clamp(44px,11vw,68px);letter-spacing:-.07em;line-height:1.03;margin:22px 0 10px}
+          .hero p{color:var(--muted);font-size:15px;line-height:1.8;margin:0}
+          .card{border:1px solid var(--line);border-radius:23px;background:#1b202ce8;padding:19px;margin:0 0 15px}
+          .eyebrow{font-size:11px;letter-spacing:.13em;color:var(--muted);font-weight:700;margin-bottom:11px}
+          .address{display:block;overflow-wrap:anywhere;color:var(--mint);font-size:14px;line-height:1.65;font-family:ui-monospace,SFMono-Regular,monospace}
+          button,.btn{font:inherit;font-weight:700;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:13px;padding:12px 10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+          button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+          .copy{width:100%;margin-top:15px;color:#ecf1ff;background:#30394b}
+          .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+          .sileo{background:var(--mint);color:#12362b}
+          .zebra{background:var(--blue);color:#202c52}
+          .btn svg,button svg{width:18px;height:18px;flex-shrink:0}
+          .note{font-size:12px;color:var(--muted);line-height:1.7;margin:12px 0 0}
+          .section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:29px 2px 12px}
+          h2{font-size:20px;letter-spacing:-.02em;margin:0}
+          .count{font-size:12px;color:var(--muted)}
+          #packages{padding:0 16px}
+          .pkg{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+          .pkg:last-child{border-bottom:0}
+          .pkgicon{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:#30394b;color:var(--mint);display:grid;place-items:center}
+          .pkgicon svg{width:22px;height:22px}
+          .pkgbody{min-width:0;flex:1}
+          .pkgname{font-weight:700;font-size:15px;overflow-wrap:anywhere}
+          .pkgmeta{font-size:12px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+          .pkgdesc{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.55;overflow-wrap:anywhere}
+          .empty{font-size:14px;color:var(--muted);padding:18px 0;line-height:1.7;margin:0}
+          footer{border-top:1px solid var(--line);padding:20px 0 0;margin-top:28px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+          footer a{color:var(--blue)}
+          @media(max-width:350px){main{padding:20px 14px}.actions{grid-template-columns:1fr}}
+          @media(prefers-reduced-motion:no-preference){.btn:active,button:active{transform:scale(.98)}}
+          </style>
+          </head>
+          <body>
+          <main>
+          <header class="top"><a class="wordmark" href="./">iu<span>.</span></a><span class="kicker">PERSONAL REPOSITORY</span></header>
+          <section class="hero">
+          <div class="logo" aria-label="iu 软件源头像"><span>iu</span><img src="CydiaIcon.png" alt="" onerror="this.remove()"></div>
+          <h1>iu<span style="color:var(--mint)">.</span></h1>
+          <p>个人 iOS 越狱软件源。<br>发现、收藏与安装你喜欢的插件。</p>
+          </section>
+          <section class="card" aria-label="添加软件源">
+          <div class="eyebrow">REPOSITORY URL · 软件源地址</div>
+          <span class="address" id="address">https://qiuchun0629.github.io/iuchun886/</span>
+          <button class="copy" id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span id="copytext">复制软件源地址</span></button>
+          <div class="actions">
+          <a class="btn sileo" href="sileo://source/https://qiuchun0629.github.io/iuchun886/">添加到 Sileo <span aria-hidden="true">↗</span></a>
+          <a class="btn zebra" href="zbra://sources/add/https://qiuchun0629.github.io/iuchun886/">添加到 Zebra <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="note" id="copyhint" aria-live="polite">如无法自动跳转，请复制地址，在包管理器中手动添加。</p>
+          </section>
+          <section aria-labelledby="packages-title">
+          <div class="section-head"><h2 id="packages-title">源内插件</h2><span class="count" id="count" aria-live="polite">正在读取</span></div>
+          <div class="card" id="packages"><p class="empty">正在读取插件索引…</p></div>
+          <p class="note">插件列表随软件源自动更新。安装前请确认插件与设备及越狱环境兼容。</p>
+          </section>
+          <footer><span>© iu · iOS Repository</span><a href="https://github.com/qiuchun0629/iuchun886">GitHub ↗</a></footer>
+          </main>
+          <script>
+          const address = document.getElementById('address').textContent;
+          document.getElementById('copy').addEventListener('click', async () => {
+            let ok = false;
+            try { await navigator.clipboard.writeText(address); ok = true; }
+            catch (_) {
+              const input = document.createElement('textarea');
+              input.value = address; input.style.position = 'fixed'; input.style.opacity = '0';
+              document.body.appendChild(input); input.focus(); input.select();
+              try { ok = document.execCommand('copy'); } catch (_) {}
+              input.remove();
+            }
+            document.getElementById('copytext').textContent = ok ? '已复制 ✓' : '请长按地址复制';
+            document.getElementById('copyhint').textContent = ok ? '现在可以打开包管理器并粘贴地址。' : '请长按上方的软件源地址手动复制。';
+          });
+          const list = document.getElementById('packages');
+          const count = document.getElementById('count');
+          function element(tag, cls, value) {
+            const el = document.createElement(tag);
+            el.className = cls;
+            if (value !== undefined) el.textContent = value;
+            return el;
+          }
+          function parsePackages(raw) {
+            return raw.trim().split(/\r?\n\s*\r?\n/).map(block => {
+              const fields = {};
+              for (const line of block.split(/\r?\n/)) {
+                const match = /^([A-Za-z0-9-]+):\s*(.*)$/.exec(line);
+                if (match) fields[match[1]] = match[2];
+              }
+              return fields;
+            }).filter(p => p.Package);
+          }
+          function renderPackages(packages) {
+            list.replaceChildren();
+            count.textContent = `${packages.length} 个软件包版本`;
+            if (!packages.length) {
+              list.append(element('p','empty','暂时没有插件，欢迎稍后再来。'));
+              return;
+            }
+            packages.sort((a,b)=>(a.Name||a.Package).localeCompare(b.Name||b.Package,'zh-CN'));
+            for (const p of packages) {
+              const row = element('article','pkg');
+              const icon = element('div','pkgicon');
+              icon.setAttribute('aria-hidden','true');
+              icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg>';
+              const body = element('div','pkgbody');
+              body.append(element('div','pkgname',p.Name||p.Package));
+              body.append(element('div','pkgmeta',[p.Version,p.Architecture].filter(Boolean).join(' · ')));
+              if (p.Description) body.append(element('div','pkgdesc',p.Description));
+              row.append(icon,body); list.append(row);
+            }
+          }
+          fetch('./Packages',{cache:'no-store'}).then(response=>{
+            if (!response.ok) throw Error('HTTP '+response.status);
+            return response.text();
+          }).then(raw=>renderPackages(parsePackages(raw))).catch(()=>{
+            count.textContent='暂不可用';
+            list.replaceChildren(element('p','empty','暂时无法读取插件列表，请在包管理器中刷新软件源。'));
+          });
+          </script>
+          </body>
+          </html>
+          IU_WEBSITE_EOF
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages
           path: public
       - uses: actions/deploy-pages@v4
         id: deployment
