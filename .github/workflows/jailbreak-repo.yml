@@ -25,7 +25,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y dpkg-dev
-          mkdir -p public/debs
+                    mkdir -p public/debs
+          if [ -f CydiaIcon.png ]; then cp CydiaIcon.png public/; fi
           find . -type f -name '*.deb' -not -path './public/*' -not -path './.git/*' -exec cp -t public/debs -- {} +
           cd public
           dpkg-scanpackages --multiversion debs /dev/null > Packages
