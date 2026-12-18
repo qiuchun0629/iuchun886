@@ -21,7 +21,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Build repository
         env:
-          REPO_NAME: ${{ github.repository_owner }} Repo
+          REPO_NAME: "iu"
         run: |
           sudo apt-get update
           sudo apt-get install -y dpkg-dev
